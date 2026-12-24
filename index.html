@@ -1,0 +1,216 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Techora - Smart Tech Store</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="header">
+  <a href="#home" class="logo">T <span>techora.</span></a>
+
+  <nav class="navbar" id="navbar">
+    <a href="#home">Home</a>
+    <a href="#shop">Shop</a>
+    <a href="#categories">Categories</a>
+    <a href="#footer">Contact</a>
+  </nav>
+
+  <div class="header-actions">
+    <button id="searchFocus" class="icon-btn">
+      <span class="material-icons-round">search</span>
+    </button>
+
+    <button id="openCart" class="cart-btn">
+      <span class="material-icons-round">shopping_bag</span>
+      Cart <span id="cartCount">0</span>
+    </button>
+
+    <button id="menuToggle" class="icon-btn menu-btn">
+      <span class="material-icons-round">menu</span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <span class="eyebrow">SMART TECH STORE</span>
+
+    <h1>Tech you'll love,<br><span>delivered fast.</span></h1>
+
+    <p>
+      Smart watches, headphones, phones and everyday gadgets.
+      Pick your favorites and enjoy shopping.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#shop" class="btn dark-btn">Shop now →</a>
+      <a href="#categories" class="btn light-btn">Explore categories</a>
+    </div>
+
+    <div class="stats">
+      <div><strong>25+</strong><small>Products</small></div>
+      <div><strong>4.8 ★</strong><small>Average rating</small></div>
+      <div><strong>24h</strong><small>Fast shipping</small></div>
+    </div>
+  </div>
+
+  <div class="hero-image">
+    <div class="circle"></div>
+    <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=800" alt="Smart Watch">
+
+    <div class="offer">
+      <span class="material-icons-round">local_offer</span>
+      <div><b>Limited offer</b><small>Up to 35% OFF</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="categories section" id="categories">
+  <div class="section-title">
+    <span class="eyebrow">CURATED FOR YOU</span>
+    <h2>Find things you'll love</h2>
+    <p>Browse our popular categories</p>
+  </div>
+
+  <div class="category-list">
+    <button class="category-chip selected" data-category="All">All products</button>
+    <button class="category-chip" data-category="Watches">Watches</button>
+    <button class="category-chip" data-category="Audio">Audio</button>
+    <button class="category-chip" data-category="Phones">Phones</button>
+    <button class="category-chip" data-category="Cameras">Cameras</button>
+    <button class="category-chip" data-category="Accessories">Accessories</button>
+  </div>
+</section>
+
+<section class="shop section" id="shop">
+  <div class="section-title">
+    <span class="eyebrow">OUR COLLECTION</span>
+    <h2>Explore our products</h2>
+    <p>Find the right tech for your everyday life.</p>
+  </div>
+
+  <div class="filters">
+    <input type="search" id="searchInput" placeholder="Search products...">
+
+    <select id="sortSelect">
+      <option value="featured">Featured</option>
+      <option value="low">Price: Low to high</option>
+      <option value="high">Price: High to low</option>
+      <option value="rating">Top rated</option>
+      <option value="name">Name: A to Z</option>
+    </select>
+
+    <select id="ratingFilter">
+      <option value="0">All ratings</option>
+      <option value="4.5">4.5★ & above</option>
+      <option value="4.8">4.8★ & above</option>
+    </select>
+  </div>
+
+  <div class="price-filter">
+    <div>
+      <b>Maximum price</b>
+      <span id="priceValue">$1000</span>
+    </div>
+
+    <input type="range" id="priceRange" min="0" max="1000" value="1000">
+  </div>
+
+  <div class="filter-info">
+    <span id="resultCount">Showing products</span>
+    <button id="clearFilters">Clear filters ×</button>
+  </div>
+
+  <div class="product-grid" id="productGrid"></div>
+
+  <div class="empty-state hidden" id="emptyState">
+    <h3>No products found</h3>
+    <p>Try changing your filters.</p>
+    <button class="btn dark-btn" id="resetEmpty">Reset filters</button>
+  </div>
+</section>
+
+<section class="benefits section">
+  <div><span class="material-icons-round">local_shipping</span><b>Fast delivery</b><p>Quick shipping for your orders.</p></div>
+  <div><span class="material-icons-round">verified_user</span><b>1-year warranty</b><p>Products covered by warranty.</p></div>
+  <div><span class="material-icons-round">assignment_return</span><b>Easy returns</b><p>Return within 14 days.</p></div>
+  <div><span class="material-icons-round">support_agent</span><b>Customer support</b><p>We're here to help.</p></div>
+</section>
+
+</main>
+
+<footer id="footer">
+  <h2>techora.</h2>
+  <p>Smart gadgets for everyday life.</p>
+  <p>© 2026 Techora. All rights reserved.</p>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="cart-drawer" id="cartDrawer">
+  <div class="drawer-header">
+    <h2>Your Cart (<span id="drawerCount">0</span>)</h2>
+    <button id="closeCart">✕</button>
+  </div>
+
+  <div id="cartItems" class="cart-items"></div>
+
+  <div class="cart-footer">
+    <p>Subtotal: <b id="cartSubtotal">$0.00</b></p>
+    <p>Delivery: <b id="cartDelivery">$0.00</b></p>
+    <h3>Total: <span id="cartTotal">$0.00</span></h3>
+    <button id="goCheckout" class="btn dark-btn">Checkout</button>
+  </div>
+</aside>
+
+<div class="modal-backdrop" id="productModal">
+  <div class="product-modal">
+    <button class="modal-close" data-close-modal>✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="checkoutModal">
+  <div class="checkout-modal">
+    <button class="modal-close" data-close-checkout>✕</button>
+    <h2>Checkout</h2>
+
+    <form id="checkoutForm">
+      <label>Full name</label>
+      <input name="name" required placeholder="Your name">
+
+      <label>Phone number</label>
+      <input name="phone" type="tel" required placeholder="Your phone">
+
+      <label>Address</label>
+      <textarea name="address" required placeholder="Your address"></textarea>
+
+      <label>Notes</label>
+      <textarea name="notes" placeholder="Optional notes"></textarea>
+
+      <h3>Total: <span id="checkoutTotal">$0.00</span></h3>
+
+      <button class="btn dark-btn" type="submit">
+        Send order on WhatsApp
+      </button>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
